@@ -1,12 +1,10 @@
 # 🚀 Prompt Automation System
+
 ### AI-Powered Criticality and Automation Risk Assessment Using Google Gemini
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
-![Gemini](https://img.shields.io/badge/Google-Gemini-orange)
-![LangChain](https://img.shields.io/badge/LangChain-LLM-green)
-![Tests](https://img.shields.io/badge/Tests-34%20Passed-success)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
+**Python** | **FastAPI** | **Google Gemini** | **LangChain** | **Pydantic** | **Pytest**
+
+---
 
 ## 📌 1. Project Overview
 
@@ -47,6 +45,7 @@ This project addresses the problem by developing an AI-powered system that evalu
 Evaluates whether medium-criticality e-commerce activities can be automated.
 
 The analysis includes:
+
 - Automation feasibility.
 - Five advantages and five disadvantages.
 - Potential risks and their severity.
@@ -59,12 +58,13 @@ The analysis includes:
 Evaluates the feasibility and safety of automating high-criticality medical tasks.
 
 The analysis includes:
+
 - Five advantages of medical automation.
 - Five disadvantages and limitations.
 - Potential safety risks.
 - Risk severity and mitigation strategies.
 - Overall recommendation.
-- Mandatory human-review indication.
+- Human-review indication.
 
 **Important:** The system provides decision-support analysis. It does not replace qualified medical professionals or make clinical decisions.
 
@@ -73,6 +73,7 @@ The analysis includes:
 Compares Artificial Intelligence and Quantum Computing for different criticality levels.
 
 The comparison covers:
+
 - Low-criticality tasks.
 - Medium-criticality tasks.
 - High-criticality tasks.
@@ -87,6 +88,7 @@ The comparison covers:
 The risk engine evaluates identified risks using predefined risk information and severity scores.
 
 It provides:
+
 - Risk identification.
 - Severity classification.
 - Risk scoring.
@@ -98,7 +100,7 @@ It provides:
 - Integrates Google Gemini using LangChain.
 - Uses structured output with Pydantic schemas.
 - Validates generated AI responses.
-- Supports configured model selection and fallback configuration.
+- Supports configured model selection.
 - Handles AI service errors.
 
 ### 4.6 Fallback Mechanism
@@ -107,50 +109,52 @@ If the Gemini service is temporarily unavailable, the application can use predef
 
 This improves application reliability and allows the API to return useful responses even when the external AI service encounters an issue.
 
+If both the AI service and fallback service fail, the application returns an appropriate HTTP 503 error response.
+
 ## 🏗️ 5. System Architecture
 
 The application follows a modular backend architecture.
 
 ```text
-                 USER / API CLIENT
-                        |
-                        v
-                  FASTAPI SERVER
-                        |
-                        v
-                  API ENDPOINTS
-                        |
-          +-------------+-------------+
-          |             |             |
-          v             v             v
-      E-COMMERCE     MEDICAL       QUANTUM
-      ANALYSIS       ANALYSIS      COMPARISON
-          |             |             |
-          +-------------+-------------+
-                        |
-                        v
-                   AI SERVICE
-                        |
-                        v
-                 LANGCHAIN
-                        |
-                        v
-                 GOOGLE GEMINI
-                        |
-              +---------+---------+
-              |                   |
-              v                   v
-        STRUCTURED OUTPUT     ERROR HANDLING
-              |                   |
-              v                   v
-        PYDANTIC SCHEMAS    FALLBACK SERVICE
-              |                   |
-              +---------+---------+
-                        |
-                        v
-                  RISK ENGINE
-                        |
-                        v
+                  USER / API CLIENT
+                         |
+                         v
+                   FASTAPI SERVER
+                         |
+                         v
+                   API ENDPOINTS
+                         |
+             +-----------+-----------+
+             |           |           |
+             v           v           v
+         E-COMMERCE   MEDICAL     QUANTUM
+         ANALYSIS     ANALYSIS    COMPARISON
+             |           |           |
+             +-----------+-----------+
+                         |
+                         v
+                     AI SERVICE
+                         |
+                         v
+                      LANGCHAIN
+                         |
+                         v
+                    GOOGLE GEMINI
+                         |
+              +----------+----------+
+              |                     |
+              v                     v
+        STRUCTURED OUTPUT      ERROR HANDLING
+              |                     |
+              v                     v
+        PYDANTIC SCHEMAS      FALLBACK SERVICE
+              |                     |
+              +----------+----------+
+                         |
+                         v
+                    RISK ENGINE
+                         |
+                         v
               STRUCTURED API RESPONSE
 ```
 
@@ -167,6 +171,7 @@ The application follows a modular backend architecture.
 | python-dotenv | Environment variable management |
 | Pytest | Automated testing |
 | HTTPX | API testing |
+| unittest.mock | Mocking external AI services during testing |
 | Swagger UI | Interactive API documentation |
 
 ## 📂 7. Project Folder Structure
@@ -204,21 +209,21 @@ prompt-automation-system/
     │   ├── test_risk_engine.py
     │   └── test_security.py
     │
-    ├── .env                  # Local API credentials (not committed)
-    ├── .env.example          # Environment variable template
-    ├── .gitignore            # Git ignored files
-    ├── project_structure.txt # Project structure reference
-    ├── pytest.ini            # Pytest configuration
-    ├── README.md             # Project documentation
-    ├── requirements.txt      # Application dependencies
-    ├── requirements-dev.txt  # Development dependencies
+    ├── .env
+    ├── .env.example
+    ├── .gitignore
+    ├── project_structure.txt
+    ├── pytest.ini
+    ├── README.md
+    ├── requirements.txt
+    ├── requirements-dev.txt
     │
-    └── venv/                 # Python virtual environment (not committed)
+    └── venv/
 ```
 
 ### File Descriptions
 
-#### Application Files — `app/`
+**Application Files — app/**
 
 | File | Description |
 |---|---|
@@ -228,16 +233,16 @@ prompt-automation-system/
 | `fallback_service.py` | Provides predefined responses when the AI service is unavailable. |
 | `risk_engine.py` | Identifies risks, evaluates severity, calculates risk scores, and provides mitigation information. |
 
-#### Schema Files — `app/schemas/`
+**Schema Files — app/schemas/**
 
 | File | Description |
 |---|---|
 | `__init__.py` | Initializes the schemas package. |
-| `analysis.py` | Defines Pydantic models for task analysis responses. |
+| `analysis.py` | Defines Pydantic models for task analysis requests. |
 | `common.py` | Contains common schema definitions used across the application. |
 | `comparison.py` | Defines structured schemas for AI and Quantum Computing comparisons. |
 
-#### Testing Files — `tests/`
+**Testing Files — tests/**
 
 | File | Description |
 |---|---|
@@ -252,7 +257,7 @@ prompt-automation-system/
 | `test_risk_engine.py` | Tests risk identification and scoring logic. |
 | `test_security.py` | Tests implemented security and input-validation behavior. |
 
-#### Configuration and Documentation Files
+**Configuration and Documentation Files**
 
 | File | Description |
 |---|---|
@@ -298,13 +303,20 @@ FastAPI automatically generates Swagger documentation.
 
 After starting the server, open:
 
-`http://127.0.0.1:8000/docs`
+**Swagger UI:**
+
+http://127.0.0.1:8000/docs
 
 Use Swagger UI to:
+
 - View available API endpoints.
 - Enter JSON request bodies.
 - Execute API requests.
 - Inspect response data and HTTP status codes.
+
+**ReDoc:**
+
+http://127.0.0.1:8000/redoc
 
 ## ⚙️ 10. Installation and Setup
 
@@ -353,12 +365,11 @@ pip install -r requirements-dev.txt
 
 Create a `.env` file inside the `backend` directory.
 
-Add your own Gemini API key:
+Add your own Gemini API key and the model configuration used by your application:
 
 ```env
 GOOGLE_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-3.5-flash-lite
-GEMINI_FALLBACK_MODEL=
+GEMINI_MODEL=gemini-2.5-flash
 ```
 
 Replace the placeholder with your actual API key.
@@ -373,20 +384,32 @@ uvicorn app.main:app --reload
 
 The server will run at:
 
-`http://127.0.0.1:8000`
+http://127.0.0.1:8000
 
 Open Swagger UI:
 
-`http://127.0.0.1:8000/docs`
+http://127.0.0.1:8000/docs
 
 ## 🧪 11. Testing
 
 The project uses Pytest for automated testing.
 
-Run the complete test suite:
+### Run the Complete Test Suite
 
 ```bash
 pytest -v
+```
+
+### Run a Particular Test File
+
+```bash
+pytest tests/test_api.py -v
+```
+
+### Run Tests with a Short Summary
+
+```bash
+pytest -q
 ```
 
 ### Testing Coverage
@@ -402,17 +425,26 @@ The test suite includes:
 - Quantum comparison tests.
 - Risk engine tests.
 - Security and input-validation tests.
+- Error handling and fallback scenarios.
 
-### Test Results
+### Final Test Results
 
-**Latest recorded result:**
+**Latest verified full test-suite result:**
 
 ```text
-34 passed
-0 failed
+74 passed in 0.94s
 ```
 
-All 34 tests passed in the latest reported test run.
+| Test Result | Count |
+|---|---:|
+| Total Tests | 74 |
+| Passed | 74 |
+| Failed | 0 |
+| Pass Percentage | 100% |
+
+All 74 automated tests passed in the latest reported full-suite execution.
+
+The expanded test suite covers API functionality, validation, risk assessment, fallback behavior, integration scenarios, and error handling.
 
 In addition to automated tests, the main API endpoints were manually tested through Swagger UI with successful Gemini-generated responses.
 
@@ -427,6 +459,7 @@ The project includes several baseline security and reliability measures:
 - Fallback responses support service availability.
 - Automated tests cover security-related behavior.
 - Medical analysis includes a human-review requirement.
+- HTTP error responses are used for unsupported requests and service failures.
 
 **Note:** These measures provide a baseline for the project. A production deployment would require additional security reviews, monitoring, rate limiting, and appropriate access controls.
 
@@ -457,7 +490,9 @@ Depending on the endpoint, the response can include:
 - Risk scoring and mitigation recommendations.
 - AI versus Quantum Computing comparison.
 - Fallback handling for AI service failures.
-- Automated test suite with 34 passing tests.
+- Medical human-review enforcement.
+- Input validation and error handling.
+- Expanded automated test suite with **74 passing tests**.
 
 ## 🚀 15. Future Enhancements
 
@@ -469,6 +504,7 @@ Possible future improvements include:
 - Downloadable PDF assessment reports.
 - Additional industry-specific risk databases.
 - Advanced monitoring and deployment configuration.
+- Continuous Integration using GitHub Actions.
 
 These are possible extensions and are not required for the current backend implementation.
 
@@ -476,18 +512,30 @@ These are possible extensions and are not required for the current backend imple
 
 **Project Name:** Prompt Automation System
 
+**Project Type:** AI-Powered Criticality and Automation Risk Assessment
+
 **Repository:** [GitHub - Prompt Automation System](https://github.com/amrutha-sunkara/prompt-automation-system)
 
 **Developed Using:** Python, FastAPI, LangChain, Google Gemini, and Pytest.
 
 ## 📄 17. License
 
-This project is intended for educational and hackathon purposes. Add a formal license file if you choose to distribute it under a specific open-source license.
+This project is intended for educational and hackathon purposes.
+
+Add a formal license file if you choose to distribute it under a specific open-source license.
 
 ---
 
-### Conclusion
+## 🏁 Conclusion
 
 The Prompt Automation System demonstrates how Large Language Models can support automation feasibility analysis, criticality assessment, risk identification, and technology comparison.
 
-By combining Google Gemini, LangChain, FastAPI, Pydantic, and a dedicated risk engine, the application provides a structured approach to evaluating the opportunities and limitations of AI-driven automation.
+By combining Google Gemini, LangChain, FastAPI, Pydantic, and a dedicated risk engine, the application provides a structured approach to evaluating the opportunities and limitations of AI-powered automation.
+
+The system also demonstrates the importance of human supervision for sensitive tasks, reliable fallback mechanisms, structured data validation, and automated software testing.
+
+**The project has successfully completed its expanded automated test suite with 74 passing tests and zero failures.**
+
+This project provides a practical demonstration of integrating AI into real-world automation risk assessment and decision-support applications.
+
+**Developed as a Hackathon Project.**
