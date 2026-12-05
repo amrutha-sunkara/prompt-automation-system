@@ -2,6 +2,15 @@
 
 ### AI-Powered Criticality and Automation Risk Assessment Using Google Gemini
 
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
+![Google Gemini](https://img.shields.io/badge/Google-Gemini-orange)
+![LangChain](https://img.shields.io/badge/LangChain-Framework-green)
+![Pydantic](https://img.shields.io/badge/Pydantic-Validation-red)
+![Pytest](https://img.shields.io/badge/Pytest-Testing-blue)
+![Tests](https://img.shields.io/badge/Tests-74%20Passed-brightgreen)
+![Status](https://img.shields.io/badge/Status-Completed-success)
+
 **Python** | **FastAPI** | **Google Gemini** | **LangChain** | **Pydantic** | **Pytest**
 
 ---
@@ -185,7 +194,6 @@ prompt-automation-system/
     │
     ├── app/
     │   ├── __init__.py
-    │   │
     │   ├── main.py
     │   ├── ai_service.py
     │   ├── fallback_service.py
@@ -209,17 +217,16 @@ prompt-automation-system/
     │   ├── test_risk_engine.py
     │   └── test_security.py
     │
-    ├── .env
     ├── .env.example
     ├── .gitignore
     ├── project_structure.txt
     ├── pytest.ini
     ├── README.md
     ├── requirements.txt
-    ├── requirements-dev.txt
-    │
-    └── venv/
+    └── requirements-dev.txt
 ```
+
+**Note:** The local `.env` file and `venv/` directory are intentionally excluded from the GitHub repository.
 
 ### File Descriptions
 
@@ -269,7 +276,7 @@ prompt-automation-system/
 | `README.md` | Provides project documentation and setup instructions. |
 | `requirements.txt` | Lists the packages required to run the application. |
 | `requirements-dev.txt` | Lists additional development and testing dependencies. |
-| `venv/` | Local Python virtual environment. It is generated locally and excluded from GitHub. |
+| `venv/` | Local Python virtual environment, excluded from GitHub. |
 
 ## 🔄 8. Application Workflow
 
@@ -536,6 +543,6 @@ The system also demonstrates the importance of human supervision for sensitive t
 
 **The project has successfully completed its expanded automated test suite with 74 passing tests and zero failures.**
 
-This project provides a practical demonstration of integrating AI into real-world automation risk assessment and decision-support applications.
+**This project provides a practical demonstration of integrating AI into real-world automation risk assessment and decision-support applications.**
 
 **Developed as a Hackathon Project.**
