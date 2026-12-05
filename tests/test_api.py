@@ -7,6 +7,8 @@ from app.main import app
 client = TestClient(app)
 
 
+# Existing tests
+
 def test_home_endpoint():
     response = client.get("/")
     assert response.status_code == 200
@@ -41,9 +43,7 @@ def test_ecommerce_endpoint(mock_ai):
 
     response = client.post(
         "/api/analyze/ecommerce",
-        json={
-            "prompt": "Analyze AI automation in online shopping"
-        }
+        json={"prompt": "Analyze AI automation in online shopping"}
     )
 
     assert response.status_code == 200
@@ -75,9 +75,7 @@ def test_medical_endpoint(mock_ai):
 
     response = client.post(
         "/api/analyze/medical",
-        json={
-            "prompt": "Analyze AI automation in medical diagnosis"
-        }
+        json={"prompt": "Analyze AI automation in medical diagnosis"}
     )
 
     assert response.status_code == 200
@@ -141,3 +139,81 @@ def test_quantum_endpoint(mock_quantum):
     assert response.status_code == 200
     assert response.json()["success"] is True
     assert len(response.json()["comparison"]["ai"]["advantages"]) == 5
+
+
+# Additional API tests
+
+def test_criticality_endpoint():
+    response = client.get("/api/criticality")
+
+    assert response.status_code == 200
+    assert response.json() is not None
+
+
+def test_ecommerce_response_contains_risk_information():
+    with patch("app.main.get_ai_response") as mock_ai:
+        mock_ai.return_value = {
+            "summary": "E-commerce analysis",
+            "pros": ["A", "B", "C", "D", "E"],
+            "cons": ["A", "B", "C", "D", "E"],
+            "recommendation": "Use human oversight.",
+            "human_review_required": True
+        }
+
+        response = client.post(
+            "/api/analyze/ecommerce",
+            json={"prompt": "Analyze e-commerce automation"}
+        )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert "risks" in data
+    assert "risk_score" in data
+
+
+def test_medical_response_contains_risk_information():
+    with patch("app.main.get_ai_response") as mock_ai:
+        mock_ai.return_value = {
+            "summary": "Medical analysis",
+            "pros": ["A", "B", "C", "D", "E"],
+            "cons": ["A", "B", "C", "D", "E"],
+            "recommendation": "Use professional supervision.",
+            "human_review_required": True
+        }
+
+        response = client.post(
+            "/api/analyze/medical",
+            json={"prompt": "Analyze medical AI support"}
+        )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert "risks" in data
+    assert "risk_score" in data
+
+
+def test_risks_endpoint_ecommerce():
+    response = client.get("/api/risks/ecommerce")
+
+    assert response.status_code == 200
+    assert len(response.json()["risks"]) > 0
+
+
+def test_risks_endpoint_medical():
+    response = client.get("/api/risks/medical")
+
+    assert response.status_code == 200
+    assert len(response.json()["risks"]) > 0
+
+
+def test_risks_endpoint_quantum():
+    response = client.get("/api/risks/quantum")
+
+    assert response.status_code == 200
+    assert len(response.json()["risks"]) > 0
+
+
+def test_risks_endpoint_unknown_task():
+    response = client.get("/api/risks/unknown")
+
+    assert response.status_code == 404
